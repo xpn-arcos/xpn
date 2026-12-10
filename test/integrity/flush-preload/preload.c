@@ -1,15 +1,14 @@
 
 #include <sys/param.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <sys/file.h>
 #include <sys/fcntl.h>
+//#include <sys/stat.h>
 #include <unistd.h>
 #include <sys/time.h>
 #include <sys/wait.h>
 #include <sys/errno.h>
-
-#include "xpn.h"
+#include "expand.h"
 
 #ifndef KB
 #define KB 1024
@@ -40,15 +39,13 @@ int main(int argc, char *argv[])
     exit(-1);
   }
 
-  int ret = xpn_preload(destino, origen);
-
-  if(ret != 0){
-  	printf("Error en el xpn_preload()=%d\n", ret);
+  if(xpn_preload(destino, origen) != 0){
+  	printf("Error en el xpn_preload()\n");
   }else{
  	printf("Ok...\n");
   }
   
-  //xpn_destroy();
+  xpn_destroy();
   exit(0);
 }
 
